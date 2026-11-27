@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canal Seguro LGPD — Denúncias de Vazamento de Dados</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>Canal Seguro LGPD</h1>
+      <p>Relato confidencial de vazamentos de dados, práticas inadequadas e atividades suspeitas</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="nova-denuncia">1. Registrar Denúncia</button>
+      <button class="tab-btn" data-tab="acompanhar">2. Acompanhar Protocolo</button>
+      <button class="tab-btn" data-tab="painel-dpo">3. Área Restrita (DPO)</button>
+    </nav>
+
+    <!-- ABA 1: NOVA DENÚNCIA -->
+    <section id="nova-denuncia" class="tab-content active">
+      <div class="card">
+        <h2>Novo Relato de Incidente</h2>
+        <div class="privacy-notice">
+          <strong>Compromisso LGPD (Minimização e Sigilo):</strong> Não coletamos seu IP. Se optar pelo envio anônimo, nenhum dado de identificação será armazenado. O relato é criptografado antes de ser salvo no banco de dados.
+        </div>
+
+        <form id="form-denuncia">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tipo_relator">Seu vínculo</label>
+              <select id="tipo_relator" required>
+                <option value="COLABORADOR">Colaborador</option>
+                <option value="PARCEIRO">Parceiro / Prestador</option>
+                <option value="TERCEIRO">Terceiro / Público Externo</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="categoria">Tipo de ocorrência</label>
+              <select id="categoria" required>
+                <option value="VAZAMENTO_DADOS">Vazamento de Dados Pessoais</option>
+                <option value="PRATICA_INADEQUADA">Prática Inadequada de Segurança</option>
+                <option value="ATIVIDADE_SUSPEITA">Atividade Suspeita</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="anonima" checked />
+            <label for="anonima">Manter minha identidade totalmente anônima</label>
+          </div>
+
+          <div class="form-group hidden" id="campo-identificacao">
+            <label for="identificacao">Identificação opcional (Nome ou E-mail — será criptografado)</label>
+            <input type="text" id="identificacao" placeholder="Ex.: maria.silva@exemplo.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="descricao">Descrição detalhada do ocorrido (mínimo 15 caracteres)</label>
+            <textarea id="descricao" rows="5" required minlength="15"
+              placeholder="Descreva quais dados foram expostos, onde ocorreu e quando foi identificado..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Enviar Denúncia Protegida</button>
+        </form>
+
+        <div id="resultado-denuncia" class="alert success hidden"></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: ACOMPANHAR PROTOCOLO -->
+    <section id="acompanhar" class="tab-content">
+      <div class="card">
+        <h2>Acompanhar Andamento</h2>
+        <p class="subtitle">Consulte o status do seu relato sem expor o conteúdo confidencial.</p>
+
+        <form id="form-acompanhar" class="inline-form">
+          <input type="text" id="input-protocolo" placeholder="Ex.: LGPD-2026-A1B2C3" required />
+          <button type="submit" class="btn-primary">Consultar</button>
+        </form>
+
+        <div id="resultado-protocolo" class="status-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: ÁREA RESTRITA DPO -->
+    <section id="painel-dpo" class="tab-content">
+      <div class="card" id="login-dpo-box">
+        <h2>Acesso Restrito — Encarregado de Dados (DPO)</h2>
+        <p class="subtitle">Credenciais padrão de demonstração: <code>dpo@empresa.com.br</code> / <code>Lgpd@2026!</code></p>
+
+        <form id="form-login">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dpo-email">E-mail institucional</label>
+              <input type="email" id="dpo-email" value="dpo@empresa.com.br" required />
+            </div>
+            <div class="form-group">
+              <label for="dpo-senha">Senha</label>
+              <input type="password" id="dpo-senha" value="Lgpd@2026!" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Autenticar</button>
+        </form>
+        <div id="erro-login" class="alert error hidden"></div>
+      </div>
+
+      <div id="area-autenticada" class="hidden">
+        <div class="card">
+          <div class="dpo-header">
+            <div>
+              <h2>Denúncias Descriptografadas</h2>
+              <p class="subtitle" id="info-dpo-logado"></p>
+            </div>
+            <button id="btn-logout" class="btn-secondary">Sair</button>
+          </div>
+          <div id="lista-denuncias-dpo"></div>
+        </div>
+
+        <div class="card">
+          <h2>Trilha de Auditoria (Art. 6º, X — Responsabilização)</h2>
+          <p class="subtitle">Registro automático de acessos, consultas e alterações.</p>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data/Hora (UTC)</th>
+                  <th>Ator</th>
+                  <th>Ação</th>
+                  <th>Protocolo</th>
+                  <th>Detalhes</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-auditoria"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
